@@ -197,7 +197,7 @@ function formatExpiry(d: Date): string {
 export function getOptionsChain(
   symbol: string,
   expiry?: string
-): { symbol: string; expiry: string; underlyingPrice: number; options: OptionContract[] } {
+): OptionsChainResult {
   const base = BASE_PRICES[symbol];
   if (!base) throw new Error(`Unknown symbol: ${symbol}`);
 
@@ -211,7 +211,7 @@ export function getOptionsChain(
   const expiryDate = new Date(selectedExpiry);
   const dte = Math.max(0.5, (expiryDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
 
-  const strikeInterval = symbol === "SENSEX" ? 500 : symbol === "BANKNIFTY" ? 200 : 100;
+  const strikeInterval = symbol === "NIFTY" || symbol === "FINNIFTY" ? 50 : 100;
   const atmStrike = Math.round(underlyingPrice / strikeInterval) * strikeInterval;
   const strikes: number[] = [];
   for (let i = -10; i <= 10; i++) strikes.push(atmStrike + i * strikeInterval);
@@ -348,6 +348,9 @@ export interface OptionsChainResult {
   symbol: string;
   expiry: string;
   underlyingPrice: number;
+  atmStrike?: number;
+  maxPain?: number;
+  atmIv?: number;
   pcr: number;
   totalCallOi: number;
   totalPutOi: number;

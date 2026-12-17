@@ -7,9 +7,10 @@ import { useQueryClient } from "@tanstack/react-query";
 import { customFetch } from "@workspace/api-client-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { Sun, Moon, Monitor, LogOut, ShieldAlert, Lock, Unlock, AlertTriangle, CheckCircle2 } from "lucide-react";
+import { Sun, Moon, Monitor, LogOut, ShieldAlert, Lock, Unlock, AlertTriangle, CheckCircle2, Sparkles } from "lucide-react";
 
 export default function Settings() {
   const { theme, setTheme } = useTheme();

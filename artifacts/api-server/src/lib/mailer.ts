@@ -9,7 +9,7 @@ interface SendOtpResult {
   mode: "brevo" | "smtp" | "fallback";
 }
 
-let cachedTransporter: nodemailer.Transporter | null = null;
+let cachedTransporter: ReturnType<typeof nodemailer.createTransport> | null = null;
 let lastConfigHash = "";
 
 async function getEmailConfig() {

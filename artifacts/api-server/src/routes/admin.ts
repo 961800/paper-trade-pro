@@ -65,7 +65,7 @@ router.get("/users", requireAdmin, async (_req, res): Promise<void> => {
 
 // POST /api/admin/users/:id/ban — Ban or unban a user
 router.post("/users/:id/ban", requireAdmin, async (req, res): Promise<void> => {
-  const targetId = parseInt(req.params.id, 10);
+  const targetId = parseInt(String(req.params.id), 10);
   if (isNaN(targetId)) {
     res.status(400).json({ error: "Invalid user ID" });
     return;
@@ -103,7 +103,7 @@ router.post("/users/:id/ban", requireAdmin, async (req, res): Promise<void> => {
 
 // POST /api/admin/users/:id/reset-capital — Reset user virtual balance & initial capital
 router.post("/users/:id/reset-capital", requireAdmin, async (req, res): Promise<void> => {
-  const targetId = parseInt(req.params.id, 10);
+  const targetId = parseInt(String(req.params.id), 10);
   if (isNaN(targetId)) {
     res.status(400).json({ error: "Invalid user ID" });
     return;
@@ -137,7 +137,7 @@ router.post("/users/:id/reset-capital", requireAdmin, async (req, res): Promise<
 
 // POST /api/admin/users/:id/toggle-kill-switch — Emergency trade freeze for a user
 router.post("/users/:id/toggle-kill-switch", requireAdmin, async (req, res): Promise<void> => {
-  const targetId = parseInt(req.params.id, 10);
+  const targetId = parseInt(String(req.params.id), 10);
   if (isNaN(targetId)) {
     res.status(400).json({ error: "Invalid user ID" });
     return;
@@ -164,7 +164,7 @@ router.post("/users/:id/toggle-kill-switch", requireAdmin, async (req, res): Pro
 
 // DELETE /api/admin/users/:id — Permanently delete user and their data
 router.delete("/users/:id", requireAdmin, async (req, res): Promise<void> => {
-  const targetId = parseInt(req.params.id, 10);
+  const targetId = parseInt(String(req.params.id), 10);
   if (isNaN(targetId)) {
     res.status(400).json({ error: "Invalid user ID" });
     return;

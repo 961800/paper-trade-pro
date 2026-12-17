@@ -187,7 +187,7 @@ router.post("/gemini-key", async (req, res): Promise<void> => {
       await db.insert(systemSettingsTable).values({
         key: "gemini_api_key",
         value: cleanKey,
-        description: "Google Gemini API key for AI Personal Trading Mentor",
+        updatedAt: new Date(),
       });
     }
 

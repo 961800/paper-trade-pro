@@ -99,7 +99,11 @@ router.post("/send-otp", async (req, res): Promise<void> => {
   if (cleanEmail) otpStore.set(cleanEmail, entry);
   if (cleanPhone) otpStore.set(cleanPhone, entry);
 
-  let mailResult = { success: true, message: "", mode: "fallback" as const };
+  let mailResult: { success: boolean; message: string; mode: "brevo" | "smtp" | "fallback" } = {
+    success: true,
+    message: "",
+    mode: "fallback",
+  };
   if (cleanEmail) {
     mailResult = await sendEmailOtp(cleanEmail, otp);
   }
@@ -107,9 +111,11 @@ router.post("/send-otp", async (req, res): Promise<void> => {
   res.json({
     success: true,
     message: cleanEmail
-      ? (mailResult.mode === "smtp"
-          ? `Verification OTP sent to your Gmail inbox: ${cleanEmail}`
-          : `Verification code ready for ${cleanEmail}`)
+      ? mailResult.mode === "brevo"
+        ? `Real-time OTP delivered to your Gmail (${cleanEmail}) via Brevo.`
+        : mailResult.mode === "smtp"
+        ? `Verification OTP sent to your Gmail inbox: ${cleanEmail}`
+        : `Verification code ready for ${cleanEmail}`
       : `OTP sent to mobile: ${cleanPhone}`,
     email: cleanEmail || undefined,
     otp: mailResult.mode === "fallback" ? otp : undefined,
